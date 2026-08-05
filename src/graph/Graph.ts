@@ -8,8 +8,45 @@ export interface Vertex{
 
 export interface Edge {
     id:string,
-    sourceId: string,
+    sourceId: string, 
     targetId:string,
     isLoop:boolean
 }
 
+export class Graph {
+    vertices: Map <String, Vertex> = new Map();
+    edges : Map<string, Edge> = new Map();
+
+    private nextVertexNumber = 1;
+    private nextEdgeNumbner = 1;
+
+    addVertex(x: number, y :number) : Vertex{
+        const id = `v${this.nextVertexNumber++}`;
+        const vertex: Vertex= {
+            id,
+            x,
+            y,
+            label:id,
+            color :"#4a90d9",
+        };
+        this.vertices.set(id,vertex);
+        return vertex;
+    }
+
+    addEdge(sourceId: string,targetId:string):Edge| null{
+    if(!this.vertices.has(sourceId)||!this.vertices.has(targetId)){
+        return null;
+    }
+
+    const id = `e${this.nextEdgeNumbner++}`;
+    const edge: Edge={
+        id,
+        sourceId,
+        targetId,
+        isLoop:sourceId == targetId,
+    };
+    this.edges.set(id,edge);
+    return edge;
+}
+
+}
