@@ -1,3 +1,3 @@
 # Nodebook
 
-This application is a
+This application is a graph theory
