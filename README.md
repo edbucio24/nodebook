@@ -1,3 +1,3 @@
 # Nodebook
 
-This application
+This application is a
