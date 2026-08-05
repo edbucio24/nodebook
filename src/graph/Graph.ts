@@ -70,4 +70,14 @@ export class Graph {
             vertex.y = y
         }
     }
+
+    setVertexLabel(id: string, label: string): void {
+    const vertex = this.vertices.get(id);
+    if (vertex) vertex.label = label;
+    }
+
+    setVertexColor(id: string, color: string): void {
+    const vertex = this.vertices.get(id);
+    if (vertex) vertex.color = color;
+    }
 }

@@ -14,7 +14,52 @@ svg.style.background = "#fafafa";
 const renderer = new SVGRenderer(svg, graph);
 renderer.render();
 
-const controller = new InteractionController(svg, graph, renderer);
+const infoEmpty = document.querySelector<HTMLParagraphElement>("#info-empty")!;
+const infoEditor = document.querySelector<HTMLDivElement>("#info-editor")!;
+const labelInput = document.querySelector<HTMLInputElement>("#label-input")!;
+const swatchContainer = document.querySelector<HTMLDivElement>("#color-swatches")!;
+
+const PALETTE = ["#4a90d9", "#d94a4a", "#4ad97a", "#d9c34a", "#a04ad9", "#333333"];
+
+let currentSelectedId: string | null = null;
+
+function renderPanel(vertexId: string | null): void {
+  currentSelectedId = vertexId;
+
+  if (!vertexId) {
+    infoEmpty.style.display = "block";
+    infoEditor.style.display = "none";
+    return;
+  }
+
+  const vertex = graph.vertices.get(vertexId);
+  if (!vertex) return;
+
+  infoEmpty.style.display = "none";
+  infoEditor.style.display = "block";
+  labelInput.value = vertex.label;
+
+  swatchContainer.innerHTML = "";
+  for (const color of PALETTE) {
+    const swatch = document.createElement("div");
+    swatch.className = "swatch" + (color === vertex.color ? " selected" : "");
+    swatch.style.background = color;
+    swatch.addEventListener("click", () => {
+      graph.setVertexColor(vertexId, color);
+      renderer.render(currentSelectedId);
+      renderPanel(vertexId); // refresh to move the "selected" ring on the swatch
+    });
+    swatchContainer.appendChild(swatch);
+  }
+}
+
+labelInput.addEventListener("input", () => {
+  if (!currentSelectedId) return;
+  graph.setVertexLabel(currentSelectedId, labelInput.value);
+  renderer.render(currentSelectedId);
+});
+
+const controller = new InteractionController(svg, graph, renderer, renderPanel);
 
 const moveBtn = document.querySelector<HTMLButtonElement>("#mode-move")!;
 const connectBtn = document.querySelector<HTMLButtonElement>("#mode-connect")!;

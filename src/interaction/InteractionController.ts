@@ -2,6 +2,7 @@ import type { Graph } from "../graph/Graph";
 import type { SVGRenderer } from "../render/svgrenderer";
 
 const SVG_NS = "http://www.w3.org/2000/svg" as const;
+const CLICK_DRAG_THRESHOLD = 5; // px of movement before we call it a "drag" instead of a "click"
 
 export type Mode = "move" | "connect" | "delete";
 
@@ -17,18 +18,35 @@ export class InteractionController {
   private draggingVertexId: string | null = null;
   private dragOffsetX = 0;
   private dragOffsetY = 0;
+  private mouseDownClientX = 0;
+  private mouseDownClientY = 0;
 
   private suppressNextClick = false;
+  private selectedVertexId: string | null = null;
+  private onSelectionChange: (id: string | null) => void;
 
-  constructor(svg: SVGSVGElement, graph: Graph, renderer: SVGRenderer) {
+  constructor(
+    svg: SVGSVGElement,
+    graph: Graph,
+    renderer: SVGRenderer,
+    onSelectionChange: (id: string | null) => void = () => {}
+  ) {
     this.svg = svg;
     this.graph = graph;
     this.renderer = renderer;
+    this.onSelectionChange = onSelectionChange;
     this.attachListeners();
   }
 
   setMode(mode: Mode): void {
     this.mode = mode;
+    this.select(null);
+  }
+
+  private select(id: string | null): void {
+    this.selectedVertexId = id;
+    this.onSelectionChange(id);
+    this.renderer.render(this.selectedVertexId);
   }
 
   private attachListeners(): void {
@@ -60,10 +78,11 @@ export class InteractionController {
       const edgeId = this.edgeIdFromTarget(event.target);
       if (vertexId) {
         this.graph.removeVertex(vertexId);
-        this.renderer.render();
+        if (this.selectedVertexId === vertexId) this.select(null);
+        else this.renderer.render(this.selectedVertexId);
       } else if (edgeId) {
         this.graph.removeEdge(edgeId);
-        this.renderer.render();
+        this.renderer.render(this.selectedVertexId);
       }
       return;
     }
@@ -87,11 +106,14 @@ export class InteractionController {
       this.tempLine.setAttribute("stroke-dasharray", "4");
       this.svg.appendChild(this.tempLine);
     } else {
+      // move mode
       const vertex = this.graph.vertices.get(vertexId)!;
       const { x, y } = this.svgCoords(event);
       this.draggingVertexId = vertexId;
       this.dragOffsetX = vertex.x - x;
       this.dragOffsetY = vertex.y - y;
+      this.mouseDownClientX = event.clientX;
+      this.mouseDownClientY = event.clientY;
     }
   };
 
@@ -110,7 +132,7 @@ export class InteractionController {
         x + this.dragOffsetX,
         y + this.dragOffsetY
       );
-      this.renderer.render();
+      this.renderer.render(this.selectedVertexId);
     }
   };
 
@@ -123,13 +145,22 @@ export class InteractionController {
       }
       if (targetVertexId) {
         this.graph.addEdge(this.drawingFromVertexId, targetVertexId);
-        this.renderer.render();
+        this.renderer.render(this.selectedVertexId);
       }
       this.drawingFromVertexId = null;
     }
 
     if (this.mode === "move" && this.draggingVertexId) {
+      const dx = event.clientX - this.mouseDownClientX;
+      const dy = event.clientY - this.mouseDownClientY;
+      const movedDistance = Math.sqrt(dx * dx + dy * dy);
+      const clickedVertexId = this.draggingVertexId;
       this.draggingVertexId = null;
+
+      if (movedDistance < CLICK_DRAG_THRESHOLD) {
+        // treat as a select, not a drag
+        this.select(clickedVertexId);
+      }
     }
   };
 
@@ -143,8 +174,9 @@ export class InteractionController {
     const vertexId = this.vertexIdFromTarget(event.target);
     if (vertexId) return;
 
+    this.select(null);
     const { x, y } = this.svgCoords(event);
     this.graph.addVertex(x, y);
-    this.renderer.render();
+    this.renderer.render(this.selectedVertexId);
   };
 }

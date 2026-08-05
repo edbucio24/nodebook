@@ -12,18 +12,18 @@ export class SVGRenderer {
     this.graph = graph;
   }
 
-  render(): void {
+  render(selectedVertexId: string | null = null): void {
     this.svg.innerHTML = "";
 
     for (const edge of this.graph.edges.values()) {
       this.drawEdge(edge);
     }
     for (const vertex of this.graph.vertices.values()) {
-      this.drawVertex(vertex);
+      this.drawVertex(vertex, vertex.id === selectedVertexId);
     }
   }
 
-  private drawVertex(vertex: Vertex): void {
+  private drawVertex(vertex: Vertex, isSelected: boolean): void {
     const group = document.createElementNS(SVG_NS, "g");
     group.setAttribute("data-vertex-id", vertex.id);
     group.style.cursor = "grab";
@@ -33,8 +33,8 @@ export class SVGRenderer {
     circle.setAttribute("cy", String(vertex.y));
     circle.setAttribute("r", String(VERTEX_RADIUS));
     circle.setAttribute("fill", vertex.color);
-    circle.setAttribute("stroke", "#222");
-    circle.setAttribute("stroke-width", "2");
+    circle.setAttribute("stroke", isSelected ? "#ffb300" : "#222");
+    circle.setAttribute("stroke-width", isSelected ? "4" : "2");
 
     const text = document.createElementNS(SVG_NS, "text");
     text.setAttribute("x", String(vertex.x));
