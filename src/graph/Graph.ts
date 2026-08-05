@@ -62,5 +62,11 @@ export class Graph {
         this.edges.delete(id);
     }
 
-    
+    moveVertex(id:string,x:number,y:number):void{
+        const vertex = this.vertices.get(id);
+        if(vertex){
+            vertex.x = x,
+            vertex.y = y
+        }
+    }
 }
