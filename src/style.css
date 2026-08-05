@@ -294,3 +294,18 @@ code {
     border-right-color: var(--border);
   }
 }
+
+.mode-btn {
+  padding: 6px 14px;
+  margin-right: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.mode-btn.active {
+  background: #4a90d9;
+  color: #fff;
+  border-color: #4a90d9;
+}
+

@@ -14,4 +14,20 @@ svg.style.background = "#fafafa";
 const renderer = new SVGRenderer(svg, graph);
 renderer.render();
 
-new InteractionController(svg, graph, renderer);
+
+const controller = new InteractionController(svg, graph, renderer);
+
+const moveBtn = document.querySelector<HTMLButtonElement>("#mode-move")!;
+const connectBtn = document.querySelector<HTMLButtonElement>("#mode-connect")!;
+
+moveBtn.addEventListener("click", () => {
+  controller.setMode("move");
+  moveBtn.classList.add("active");
+  connectBtn.classList.remove("active");
+});
+
+connectBtn.addEventListener("click", () => {
+  controller.setMode("connect");
+  connectBtn.classList.add("active");
+  moveBtn.classList.remove("active");
+});
