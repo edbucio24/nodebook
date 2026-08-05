@@ -6,6 +6,7 @@ export interface Vertex{
     color:string
 }
 
+//The info for edges
 export interface Edge {
     id:string,
     sourceId: string, 
