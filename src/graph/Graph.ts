@@ -49,4 +49,18 @@ export class Graph {
     return edge;
 }
 
+    removeVertex(id:string):void{
+        this.vertices.delete(id);
+        for(const [edgeId,edge] of this.edges){
+            if(edge.sourceId==id ||edge.targetId == id){
+                this.edges.delete(edgeId)
+            }
+        }
+    }
+
+    removeEdge(id:string):void{
+        this.edges.delete(id);
+    }
+
+    
 }
