@@ -1,6 +1,6 @@
 import type {Graph, Vertex} from "../graph/Graph"
 
-const SVG_NS = "htto://www.w3.org/2000/svg";
+const SVG_NS = "http://www.w3.org/2000/svg" as const;
 const VERTEX_RADIUS = 18;
 
 export class SVGRenderer{

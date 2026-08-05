@@ -1,7 +1,7 @@
 import "./style.css";
 import { Graph } from "./graph/Graph";
 import { SVGRenderer } from "./render/svgrenderer";
-
+import { InteractionController } from "./interaction/InteractionController";
 
 const graph = new Graph();
 
@@ -11,15 +11,7 @@ svg.setAttribute("height", "600");
 svg.style.border = "1px solid #ccc";
 svg.style.background = "#fafafa";
 
-const renderer = new SVGRenderer(svg,graph);
+const renderer = new SVGRenderer(svg, graph);
 renderer.render();
 
-svg.addEventListener("click",(event:MouseEvent)=>{
-  console.log("click registered", event.clientX, event.clientY);
-  const rect = svg.getBoundingClientRect();
-  const x = event.clientX - rect.left;
-  const y = event.clientY - rect.top;
-
-  graph.addVertex(x,y);
-  renderer.render();
-})
+new InteractionController(svg, graph, renderer);
