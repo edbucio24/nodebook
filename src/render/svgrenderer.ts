@@ -1,23 +1,22 @@
-import type {Graph, Vertex} from "../graph/Graph"
+import type { Graph, Vertex, Edge } from "../graph/Graph";
 
 const SVG_NS = "http://www.w3.org/2000/svg" as const;
 const VERTEX_RADIUS = 18;
 
-export class SVGRenderer{
-    private svg: SVGSVGElement;
-    private graph: Graph
+export class SVGRenderer {
+  private svg: SVGSVGElement;
+  private graph: Graph;
 
-    constructor(svg: SVGSVGElement,graph:Graph){
-        this.svg = svg;
-        this.graph = graph
-    }
+  constructor(svg: SVGSVGElement, graph: Graph) {
+    this.svg = svg;
+    this.graph = graph;
+  }
 
-
-render(): void {
+  render(): void {
     this.svg.innerHTML = "";
 
     for (const edge of this.graph.edges.values()) {
-      this.drawEdge(edge.sourceId, edge.targetId);
+      this.drawEdge(edge);
     }
     for (const vertex of this.graph.vertices.values()) {
       this.drawVertex(vertex);
@@ -52,18 +51,20 @@ render(): void {
     this.svg.appendChild(group);
   }
 
-  private drawEdge(sourceId: string, targetId: string): void {
-    const source = this.graph.vertices.get(sourceId);
-    const target = this.graph.vertices.get(targetId);
+  private drawEdge(edge: Edge): void {
+    const source = this.graph.vertices.get(edge.sourceId);
+    const target = this.graph.vertices.get(edge.targetId);
     if (!source || !target) return;
 
     const line = document.createElementNS(SVG_NS, "line");
+    line.setAttribute("data-edge-id", edge.id);
     line.setAttribute("x1", String(source.x));
     line.setAttribute("y1", String(source.y));
     line.setAttribute("x2", String(target.x));
     line.setAttribute("y2", String(target.y));
     line.setAttribute("stroke", "#555");
     line.setAttribute("stroke-width", "2");
+    line.style.cursor = "pointer";
     this.svg.appendChild(line);
   }
 }

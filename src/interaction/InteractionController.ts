@@ -3,7 +3,7 @@ import type { SVGRenderer } from "../render/svgrenderer";
 
 const SVG_NS = "http://www.w3.org/2000/svg" as const;
 
-export type Mode = "move" | "connect";
+export type Mode = "move" | "connect" | "delete";
 
 export class InteractionController {
   private svg: SVGSVGElement;
@@ -11,16 +11,13 @@ export class InteractionController {
   private renderer: SVGRenderer;
   private mode: Mode = "move";
 
-  // connect mode state
   private drawingFromVertexId: string | null = null;
   private tempLine: SVGLineElement | null = null;
 
-  // move mode state
   private draggingVertexId: string | null = null;
   private dragOffsetX = 0;
   private dragOffsetY = 0;
 
-  // prevents a stray "add vertex" click firing right after a drag ends
   private suppressNextClick = false;
 
   constructor(svg: SVGSVGElement, graph: Graph, renderer: SVGRenderer) {
@@ -47,12 +44,30 @@ export class InteractionController {
     return group ? group.getAttribute("data-vertex-id") : null;
   }
 
+  private edgeIdFromTarget(target: EventTarget | null): string | null {
+    if (!(target instanceof Element)) return null;
+    return target.getAttribute("data-edge-id");
+  }
+
   private svgCoords(event: MouseEvent): { x: number; y: number } {
     const rect = this.svg.getBoundingClientRect();
     return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   }
 
   private onMouseDown = (event: MouseEvent): void => {
+    if (this.mode === "delete") {
+      const vertexId = this.vertexIdFromTarget(event.target);
+      const edgeId = this.edgeIdFromTarget(event.target);
+      if (vertexId) {
+        this.graph.removeVertex(vertexId);
+        this.renderer.render();
+      } else if (edgeId) {
+        this.graph.removeEdge(edgeId);
+        this.renderer.render();
+      }
+      return;
+    }
+
     const vertexId = this.vertexIdFromTarget(event.target);
     if (!vertexId) return;
 
@@ -72,7 +87,6 @@ export class InteractionController {
       this.tempLine.setAttribute("stroke-dasharray", "4");
       this.svg.appendChild(this.tempLine);
     } else {
-      // move mode
       const vertex = this.graph.vertices.get(vertexId)!;
       const { x, y } = this.svgCoords(event);
       this.draggingVertexId = vertexId;
@@ -124,6 +138,8 @@ export class InteractionController {
       this.suppressNextClick = false;
       return;
     }
+    if (this.mode === "delete") return;
+
     const vertexId = this.vertexIdFromTarget(event.target);
     if (vertexId) return;
 
