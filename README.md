@@ -24,10 +24,10 @@ Built to explore core CS/graph-theory concepts (data modeling, DOM/SVG manipulat
 
 ## Getting started
 
-\`\`\`bash
+```bash
 npm install
 npm run dev
-\`\`\`
+```
 
 Open the printed `localhost` URL in your browser.
 
@@ -45,7 +45,7 @@ The toolbar has three modes:
 
 The codebase separates **model**, **rendering**, and **interaction** into independent layers:
 
-\`\`\`
+```
 src/
 ├── main.ts                          # composition root — wires model, renderer, controller, UI
 ├── graph/
@@ -55,7 +55,7 @@ src/
 │   └── layout.ts                     # pure math: parallel-edge offsets, loop positioning, curve paths
 └── interaction/
     └── InteractionController.ts      # all mouse event handling, mode state machine
-\`\`\`
+```
 
 **Why this shape:**
 - `Graph.ts` has zero DOM dependencies — it's just data and mutation methods, which makes it trivially unit-testable and reusable (e.g., for algorithms run against it later).
@@ -65,4 +65,3 @@ src/
 
 ## License
 
-Personal/academic project.
