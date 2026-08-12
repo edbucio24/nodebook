@@ -17,14 +17,22 @@
         </header>
       <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
     <aside id="info-panel">
-      <p id="info-empty">Click a vertex (in Move mode) to edit it.</p>
-      <div id="info-editor" style="display:none">
-      <label>Label:<br/><input id="label-input" type="text" maxlength="6" /></label>
-      <br/><br/>
-      <label>Color:</label><br/>
-      <div id="color-swatches"></div>
+  <div id="graph-stats">
+    <strong>Graph stats</strong>
+    <p id="stats-summary">0 vertices, 0 edges</p>
   </div>
-</aside>    </div>
+  <hr />
+  <p id="info-empty">Click a vertex (in Move mode) to edit it.</p>
+  <div id="info-editor" style="display:none">
+    <label>Label:<br/><input id="label-input" type="text" maxlength="6" /></label>
+    <br/><br/>
+    <label>Color:</label><br/>
+    <div id="color-swatches"></div>
+    <br/>
+    <p id="degree-info"></p>
+  </div>
+</aside>  
+ </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

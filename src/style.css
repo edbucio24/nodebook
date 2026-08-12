@@ -329,4 +329,12 @@ code {
   width: 80px;
   padding: 4px;
 }
-
+#graph-stats {
+  margin-bottom: 8px;
+}
+#stats-summary {
+  color: #555;
+}
+#degree-info {
+  font-weight: 600;
+}

@@ -15,7 +15,7 @@ export interface Edge {
 }
 
 export class Graph {
-    vertices: Map <String, Vertex> = new Map();
+    vertices: Map <string, Vertex> = new Map();
     edges : Map<string, Edge> = new Map();
 
     private nextVertexNumber = 1;
@@ -63,13 +63,13 @@ export class Graph {
         this.edges.delete(id);
     }
 
-    moveVertex(id:string,x:number,y:number):void{
-        const vertex = this.vertices.get(id);
-        if(vertex){
-            vertex.x = x,
-            vertex.y = y
-        }
+    moveVertex(id: string, x: number, y: number): void {
+    const vertex = this.vertices.get(id);
+    if (vertex) {
+        vertex.x = x;
+        vertex.y = y;
     }
+}
 
     setVertexLabel(id: string, label: string): void {
     const vertex = this.vertices.get(id);
