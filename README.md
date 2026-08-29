@@ -16,6 +16,9 @@ Built to explore core CS/graph-theory concepts (data modeling, DOM/SVG manipulat
 - **Loops** — edges from a vertex to itself render as circles beside the vertex, and multiple loops on one vertex spread out automatically
 - **Vertex labeling and coloring** — click a vertex (in Move mode) to edit its label and pick from a color palette
 
+![Uploading image.png…]()
+
+
 ## Tech stack
 
 - TypeScript
