@@ -16,8 +16,7 @@ Built to explore core CS/graph-theory concepts (data modeling, DOM/SVG manipulat
 - **Loops** — edges from a vertex to itself render as circles beside the vertex, and multiple loops on one vertex spread out automatically
 - **Vertex labeling and coloring** — click a vertex (in Move mode) to edit its label and pick from a color palette
 
-![Uploading image.png…]()
-
+<img width="1335" height="988" alt="image" src="https://github.com/user-attachments/assets/7c5b562e-e025-40e1-9264-3dcaedbcb4b5" />
 
 ## Tech stack
 
